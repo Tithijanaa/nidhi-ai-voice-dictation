@@ -1,165 +1,96 @@
-﻿# 🎙️ Nidhi Flow — Personal AI Voice Dictation Engine
+# Nidhi AI Voice Dictation
 
-[![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://python.org)
-[![Groq Whisper](https://img.shields.io/badge/Groq-Whisper_Large_v3-F05A28?style=for-the-badge&logo=groq&logoColor=white)](https://groq.com/)
-[![OpenRouter](https://img.shields.io/badge/OpenRouter-LLM_Polish-6366F1?style=for-the-badge)](https://openrouter.ai/)
-[![Next.js](https://img.shields.io/badge/Next.js-Web_Portal-black?style=for-the-badge&logo=next.js&logoColor=white)](https://nextjs.org/)
-[![Inno Setup](https://img.shields.io/badge/Inno_Setup-Windows_Installer-blue?style=for-the-badge)](https://jrsoftware.org/isinfo.php)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
-Hold a key, speak, release. Cleaned-up text appears wherever your cursor is.
-Works in any app â€” browser, Slack, VS Code, WhatsApp Web, anywhere.
+A Windows-friendly personal voice dictation engine that turns speech into polished text wherever the cursor is active.
+
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776ab?logo=python)](https://www.python.org/) [![Groq Whisper](https://img.shields.io/badge/Groq-Whisper-F05a28)](https://groq.com/) [![OpenRouter](https://img.shields.io/badge/OpenRouter-LLM%20polishing-6366f1)](https://openrouter.ai/) [![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE.txt)
+
+## Overview
+
+Nidhi AI is built around a simple interaction: hold a hotkey, speak, release, and receive cleaned-up text at the current cursor position. It combines fast speech recognition with an LLM polishing step so rough dictation becomes readable text without interrupting the user's workflow.
 
 ## How it works
 
-1. You hold the hotkey (Right Alt / Right Option by default)
-2. You speak
-3. You release the key
-4. Groq's Whisper transcribes (~1 sec)
-5. OpenRouter's LLM cleans up the text (~1 sec)
-6. The text is typed at your cursor
+1. Press the configured hotkey.
+2. Speak naturally.
+3. Release the hotkey.
+4. Transcribe audio with Groq Whisper.
+5. Polish the transcript with an OpenRouter model.
+6. Type the result into the active application.
 
-Total round-trip: about 2 seconds.
+The project also contains a Next.js web portal under [`web/`](web/) for the supporting interface.
 
----
+## Highlights
 
-## 1. Get the free API keys
+- Global push-to-talk dictation workflow
+- Groq Whisper speech-to-text integration
+- Optional LLM cleanup for punctuation and readability
+- Automatic typing into the active application
+- Lightweight Python desktop core
+- Web portal for supporting product experiences
+- Windows installer configuration included
 
-Both have generous free tiers â€” you won't pay anything for personal use.
+## Tech stack
 
-**Groq** (transcription)
-1. Go to https://console.groq.com
-2. Sign up (Google login works)
-3. Create an API Key â€” copy it (starts with `gsk_...`)
+- Python 3.10+
+- `sounddevice` for microphone capture
+- `pynput` for hotkeys and keyboard input
+- Groq Whisper for transcription
+- OpenRouter-compatible API for text polishing
+- Next.js and TypeScript for the web portal
+- Inno Setup for packaging
 
-**OpenRouter** (cleanup LLM)
-1. Go to https://openrouter.ai/keys
-2. Sign up (Google login works)
-3. Create a key â€” copy it (starts with `sk-or-v1-...`)
+## Getting started
 
----
-
-## 2. Install Python deps
-
-You need Python 3.10+ installed. Then:
-
-```bash
-cd nidhi-flow
-python -m venv venv
-```
-
-**Activate the venv:**
-- macOS / Linux: `source venv/bin/activate`
-- Windows (PowerShell): `venv\Scripts\Activate.ps1`
-- Windows (cmd): `venv\Scripts\activate.bat`
-
-Then install:
+Create a virtual environment and install dependencies:
 
 ```bash
+python -m venv .venv
+.venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-### Platform notes
+Set the required API keys in your local environment. Never commit API keys to the repository.
 
-**macOS:** `sounddevice` needs PortAudio. If `pip install sounddevice` complains:
-```bash
-brew install portaudio
-pip install sounddevice
+```powershell
+$env:GROQ_API_KEY = "your-groq-key"
+$env:OPENROUTER_API_KEY = "your-openrouter-key"
 ```
 
-**Windows:** Should "just work". If `pynput` complains, make sure you're not running PowerShell as Admin (it can break global key listening for non-admin apps).
-
----
-
-## 3. Configure
-
-Copy the template:
-
-```bash
-cp config.example.json config.json
-```
-
-(On Windows: `copy config.example.json config.json`)
-
-Open `config.json` and paste your Groq and OpenRouter keys. Keep `hotkey` as `alt_r` unless you want to change it.
-
----
-
-## 4. Run
+Run the desktop application:
 
 ```bash
 python main.py
 ```
 
-You'll see:
+## Web portal
+
+```bash
+cd web
+npm install
+npm run dev
 ```
-Nidhi Flow â€” personal voice dictation
-Hotkey       : hold alt_r
-...
+
+Open [http://localhost:3000](http://localhost:3000).
+
+## Project structure
+
+```text
+main.py              Desktop dictation workflow
+db.py                Local persistence helpers
+create_icon.py       Application icon tooling
+installer.iss        Windows installer definition
+requirements.txt     Python dependencies
+web/                 Next.js supporting portal
 ```
 
-Now click into ANY text input anywhere on your computer (browser address bar, WhatsApp Web, a Word doc, your terminal) and:
+## Why this project matters
 
-1. Hold **Right Alt** (Windows) or **Right Option** (Mac)
-2. Say something â€” *"hey nidhi just send hi message in whatsapp to papa"*
-3. Release the key
-4. Watch the cleaned text type itself: *"Hey Nidhi, just send a 'Hi' message in WhatsApp to Papa."*
+Nidhi AI demonstrates practical AI product engineering: low-latency audio handling, external model orchestration, keyboard automation, desktop packaging, and a focused user experience built around a real productivity problem.
 
----
+## Status
 
-## âš ï¸ macOS first-run permissions
+Active portfolio project.
 
-The first time you run on a Mac, two permission popups will appear (or the app will silently fail). You need to grant both:
+## License
 
-1. **Microphone** â€” System Settings â†’ Privacy & Security â†’ Microphone â†’ enable Terminal (or whatever app launched Python)
-2. **Accessibility** â€” System Settings â†’ Privacy & Security â†’ Accessibility â†’ enable Terminal
-
-Without Accessibility, `pynput` can't listen to global keys or type into other apps. This is the #1 reason it "doesn't work" on Mac.
-
-After granting, **fully quit and restart the Terminal** for the permissions to take effect.
-
----
-
-## Tips to make it feel like Wispr Flow
-
-**1. Add your jargon to `custom_vocabulary`.**
-Whisper sometimes hears "Sylonow" as "silanol" or "Sangamesh" as "sangha mash". Listing your terms in the vocab fixes this â€” Groq's prompt parameter biases recognition.
-
-**2. Pause briefly after pressing the key.**
-There's a tiny delay before the mic starts capturing. Press â†’ wait half a beat â†’ speak. After a day you stop noticing.
-
-**3. Try different cleanup models.**
-Open `config.json` and swap `cleanup_model`. Free options on OpenRouter:
-- `google/gemini-2.0-flash-exp:free` â€” very fast, good default
-- `deepseek/deepseek-chat-v3.1:free` â€” slightly better cleanup, slower
-- `meta-llama/llama-3.3-70b-instruct:free` â€” also good
-
-**4. Disable cleanup if you want raw speed.**
-Set `enable_cleanup: false` in config. You skip the polish step and shave ~1 sec off the round trip. The transcript still has Whisper's basic punctuation.
-
----
-
-## Troubleshooting
-
-| Problem | Fix |
-|---|---|
-| "config.json not found" | Copy `config.example.json` â†’ `config.json` |
-| No text appears after speaking | Mac: grant Accessibility permission. Then restart Terminal. |
-| "Could not start microphone" | Mac: grant Microphone permission. Or check no other app is using the mic. |
-| First syllable gets cut off | Pause briefly after pressing the key before speaking. |
-| Names/jargon transcribed wrong | Add them to `custom_vocabulary` in config. |
-| Cleanup makes text weird | Lower `min_words_for_cleanup` to a higher number (e.g. 10), or set `enable_cleanup: false`. |
-| Text typed too slow into apps | Some apps can't keep up with `pynput.type()`. We can switch to clipboard-paste mode â€” ask if you want this. |
-
----
-
-## What's next
-
-This v1 covers the core Wispr Flow experience. Ideas for v2:
-
-- **System tray icon** â€” runs in background, no terminal window
-- **Floating overlay** â€” small "ðŸŽ™ listening" indicator near your cursor
-- **Context awareness** â€” read the focused window's title, pass to the cleanup LLM so tone adapts (Slack vs Gmail vs code editor)
-- **Continuous mic buffer** â€” captures the half-second before you press the key, fixes the first-syllable cutoff
-- **Push-to-talk via mouse button** â€” some people prefer side mouse buttons over keyboard
-- **Local Whisper option** â€” run `faster-whisper` on your own machine, no API at all
-
+MIT — see [LICENSE.txt](LICENSE.txt).
